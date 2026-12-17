@@ -44,7 +44,7 @@ class AuthController extends Controller
 
         if (! $user || ! Hash::check($validated['password'], $user->password)) {
             throw ValidationException::withMessages([
-                'email' => ['البريد أو كلمة المرور غير صحيحة.'],
+                'email' => ['الإيميل أو كلمة المرور غلط.'],
             ]);
         }
 
@@ -62,7 +62,7 @@ class AuthController extends Controller
         $request->user()->currentAccessToken()->delete();
 
         return response()->json([
-            'message' => 'تم تسجيل الخروج بنجاح.',
+            'message' => 'سجّلنا خروجك.',
         ]);
     }
 

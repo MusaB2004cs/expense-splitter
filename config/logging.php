@@ -123,6 +123,13 @@ return [
             'handler' => NullHandler::class,
         ],
 
+        // صندوق البريد المحلي: الرسائل المرسلة بـ MAIL_MAILER=log (بعيداً عن سجل التطبيق laravel.log)
+        'mail' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/mail.log'),
+            'level' => 'debug',
+        ],
+
         'emergency' => [
             'path' => storage_path('logs/laravel.log'),
         ],

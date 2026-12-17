@@ -72,7 +72,8 @@ return [
 
         'log' => [
             'transport' => 'log',
-            'channel' => env('MAIL_LOG_CHANNEL'),
+            // البريد المحلي (MAIL_MAILER=log) يُكتب في storage/logs/mail.log وليس في laravel.log
+            'channel' => env('MAIL_LOG_CHANNEL', 'mail'),
         ],
 
         'array' => [

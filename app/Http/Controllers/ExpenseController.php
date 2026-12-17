@@ -14,7 +14,7 @@ class ExpenseController extends Controller
     public function index(Request $request, Group $group)
     {
         if (! $group->members->contains($request->user()->id)) {
-            return response()->json(['message' => 'غير مصرّح لك.'], 403);
+            return response()->json(['message' => 'ما عندك صلاحية.'], 403);
         }
 
         $expenses = $group->expenses()->with(['payer', 'shares.user'])->latest()->get();
@@ -25,7 +25,7 @@ class ExpenseController extends Controller
     public function store(Request $request, Group $group)
     {
         if (! $group->members->contains($request->user()->id)) {
-            return response()->json(['message' => 'غير مصرّح لك.'], 403);
+            return response()->json(['message' => 'ما عندك صلاحية.'], 403);
         }
 
         $validated = $request->validate([
@@ -35,7 +35,7 @@ class ExpenseController extends Controller
         ]);
 
         if (! $group->members->contains($validated['paid_by'])) {
-            return response()->json(['message' => 'الدافع يجب أن يكون عضواً في المجموعة.'], 422);
+            return response()->json(['message' => 'اللي دفع لازم يكون عضو في القطّة.'], 422);
         }
 
         $expense = DB::transaction(function () use ($group, $validated) {
@@ -66,7 +66,7 @@ class ExpenseController extends Controller
     public function show(Request $request, Group $group, Expense $expense)
     {
         if (! $group->members->contains($request->user()->id)) {
-            return response()->json(['message' => 'غير مصرّح لك.'], 403);
+            return response()->json(['message' => 'ما عندك صلاحية.'], 403);
         }
 
         return response()->json(new ExpenseResource($expense->load(['payer', 'shares.user'])));
@@ -75,7 +75,7 @@ class ExpenseController extends Controller
     public function update(Request $request, Group $group, Expense $expense)
     {
         if (! $group->members->contains($request->user()->id)) {
-            return response()->json(['message' => 'غير مصرّح لك.'], 403);
+            return response()->json(['message' => 'ما عندك صلاحية.'], 403);
         }
 
         $validated = $request->validate([
@@ -108,11 +108,11 @@ class ExpenseController extends Controller
     public function destroy(Request $request, Group $group, Expense $expense)
     {
         if (! $group->members->contains($request->user()->id)) {
-            return response()->json(['message' => 'غير مصرّح لك.'], 403);
+            return response()->json(['message' => 'ما عندك صلاحية.'], 403);
         }
 
         $expense->delete();
 
-        return response()->json(['message' => 'تم حذف المصروف.']);
+        return response()->json(['message' => 'حذفنا المصروف.']);
     }
 }

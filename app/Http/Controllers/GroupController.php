@@ -58,7 +58,7 @@ class GroupController extends Controller
     public function show(Request $request, Group $group)
     {
         if (! $group->members->contains($request->user()->id)) {
-            return response()->json(['message' => 'غير مصرّح لك بالوصول لهذه المجموعة.'], 403);
+            return response()->json(['message' => 'ما تقدر تفتح هذي القطّة لأنك مو عضو فيها.'], 403);
         }
 
         return response()->json(new GroupResource($group->load(['members', 'expenses'])));
@@ -74,7 +74,7 @@ class GroupController extends Controller
     public function update(Request $request, Group $group)
     {
         if ($group->created_by !== $request->user()->id) {
-            return response()->json(['message' => 'فقط منشئ المجموعة يمكنه التعديل.'], 403);
+            return response()->json(['message' => 'التعديل لصاحب القطّة بس.'], 403);
         }
 
         $validated = $request->validate([
@@ -97,12 +97,12 @@ class GroupController extends Controller
     public function destroy(Request $request, Group $group)
     {
         if ($group->created_by !== $request->user()->id) {
-            return response()->json(['message' => 'فقط منشئ المجموعة يمكنه الحذف.'], 403);
+            return response()->json(['message' => 'الحذف لصاحب القطّة بس.'], 403);
         }
 
         $group->delete();
 
-        return response()->json(['message' => 'تم حذف المجموعة.']);
+        return response()->json(['message' => 'حذفنا القطّة.']);
     }
 
     /**
@@ -115,7 +115,7 @@ class GroupController extends Controller
     public function addMember(Request $request, Group $group)
     {
         if ($group->created_by !== $request->user()->id) {
-            return response()->json(['message' => 'فقط المُنشئ يضيف أعضاء.'], 403);
+            return response()->json(['message' => 'إضافة الأعضاء لصاحب القطّة بس.'], 403);
         }
 
         $validated = $request->validate([
@@ -125,13 +125,13 @@ class GroupController extends Controller
         $user = User::where('email', $validated['email'])->first();
 
         if ($group->members->contains($user->id)) {
-            return response()->json(['message' => 'هذا المستخدم عضو بالفعل.'], 422);
+            return response()->json(['message' => 'هذا العضو موجود في القطّة من قبل.'], 422);
         }
 
         $group->members()->attach($user->id);
 
         return response()->json([
-            'message' => 'تمت إضافة العضو.',
+            'message' => 'أضفنا العضو للقطّة.',
             'group'   => new GroupResource($group->load('members')),
         ]);
     }
@@ -146,15 +146,15 @@ class GroupController extends Controller
     public function removeMember(Request $request, Group $group, User $user)
     {
         if ($group->created_by !== $request->user()->id) {
-            return response()->json(['message' => 'فقط المُنشئ يزيل أعضاء.'], 403);
+            return response()->json(['message' => 'حذف الأعضاء لصاحب القطّة بس.'], 403);
         }
 
         if ($user->id === $group->created_by) {
-            return response()->json(['message' => 'لا يمكن إزالة منشئ المجموعة.'], 422);
+            return response()->json(['message' => 'ما ينفع تحذف صاحب القطّة.'], 422);
         }
 
         $group->members()->detach($user->id);
 
-        return response()->json(['message' => 'تمت إزالة العضو.']);
+        return response()->json(['message' => 'حذفنا العضو من القطّة.']);
     }
 }

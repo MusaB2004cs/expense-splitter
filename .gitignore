@@ -27,3 +27,18 @@ Thumbs.db
 test_check/
 .env.production
 public/index.production.php
+
+# Other env files, keys and certificates
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+/.claude/settings.local.json
+
+# Temp, backup and editor swap files
+*.tmp
+*.bak
+*.swp
+*~
